@@ -84,7 +84,3 @@ notebooks/   Original analysis notebook (PCOS_AI_RCA_RAG.ipynb)
 ## Limitations
 
 Single-region data, no testosterone, and a 109-patient test set, so confidence intervals are wide. Ultrasound tiers partly re-learn the label, since follicle counts are part of the PCOS definition.
-
-## Credits
-
-Team PCOS-AI. Web app built on [Reuben Miranda's pcos-ai](https://github.com/Reubenmiranda/pcos-ai).
