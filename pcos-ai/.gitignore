@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/.venv/
+.venv/
+
+# Model artifacts (regenerate: cd backend && uv run python -m pcos.train)
+backend/artifacts/
+
+# Node / Next
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+*.tsbuildinfo
+frontend/next-env.d.ts
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+
+# Kept local, not shared
+PCOS_AI_RCA_RAG.ipynb
+PCOS_AI_Midcheckpoint_Exact.pdf
+DESIGN.md
+PRODUCT.md
+WORKFLOW_PROPOSAL.md
+.impeccable/
+reference/

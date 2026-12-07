@@ -1,0 +1,270 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/bagel-fat-one/400.css";
+@import "@fontsource-variable/nunito/index.css";
+
+@theme {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-band: #111214;
+
+  --color-ink: #111214;
+  --color-ink-2: #45484e;
+  --color-ink-3: #6b6f76;
+  --color-ground: #f2f4f6;
+  --color-sheet: #fbfcfd;
+  --color-hair: #c6cbd2;
+  --color-hair-2: #dde1e6;
+
+  /* one flat field per driver domain (Swiss pharma graphics) */
+  --color-ovarian: #1f4fd1;
+  --color-metabolic: #e39b12;
+  --color-androgen: #d33c1c;
+  --color-ovulatory: #0b8574;
+  --color-neuro: #6c47c2;
+  --color-thyroid: #7c828c;
+  --color-lifestyle: #3a9437;
+  --color-other: #b3b6ae;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: light;
+  /* text colour on each domain field */
+  --on-ovarian: #fff;
+  --on-metabolic: var(--color-ink);
+  --on-androgen: #fff;
+  --on-ovulatory: #fff;
+  --on-neuro: #fff;
+  --on-thyroid: #fff;
+  --on-lifestyle: #fff;
+  --on-other: var(--color-ink);
+  /* shape: square in the clinician world */
+  --r-ui: 0px;
+  --r-pill: 0px;
+  --band-high: var(--color-androgen);
+  --on-band-high: #fff;
+}
+
+/* ---------------------------------------------------------------- patient world: girly pop */
+[data-view="patient"] {
+  --font-sans: "Nunito Variable", ui-rounded, system-ui, sans-serif;
+  --font-display: "Bagel Fat One", "Nunito Variable", ui-rounded, sans-serif;
+  --color-ink: #3b0f30;
+  --color-ink-2: #6b3560;
+  --color-ink-3: #8a4f79;
+  --color-ground: #fff0f6;
+  --color-sheet: #ffffff;
+  --color-hair: #f3bcd4;
+  --color-hair-2: #fde0eb;
+  --color-band: #d61f69;
+
+  --color-ovarian: #ff4fa3;
+  --color-metabolic: #ffad5c;
+  --color-androgen: #b98cff;
+  --color-ovulatory: #3fcfb2;
+  --color-neuro: #7448f0;
+  --color-thyroid: #b9aec4;
+  --color-lifestyle: #a3e06b;
+  --color-other: #ecd7e3;
+  --on-ovarian: #3b0f30;
+  --on-metabolic: #3b0f30;
+  --on-androgen: #3b0f30;
+  --on-ovulatory: #3b0f30;
+  --on-neuro: #fff;
+  --on-thyroid: #3b0f30;
+  --on-lifestyle: #3b0f30;
+  --on-other: #3b0f30;
+
+  --r-ui: 16px;
+  --r-pill: 999px;
+  --band-high: #ff4fa3;
+  --on-band-high: #3b0f30;
+  scrollbar-color: #f39bc2 var(--color-ground);
+}
+.theme-root {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+.r-ui {
+  border-radius: var(--r-ui);
+}
+.r-pill {
+  border-radius: var(--r-pill);
+}
+[data-view="patient"] ::selection {
+  background: #ff4fa3;
+  color: #3b0f30;
+}
+[data-view="patient"] .ui-panel {
+  border-top-width: 0;
+  background: var(--color-sheet);
+  border-radius: 28px;
+  padding: 22px 22px 26px;
+  box-shadow: 0 14px 34px -16px rgb(214 31 105 / 0.32);
+}
+[data-view="patient"] .ui-card {
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px -18px rgb(214 31 105 / 0.35);
+}
+[data-view="patient"] .ui-rule {
+  border-color: var(--color-hair);
+}
+[data-view="patient"] .ui-report {
+  border-top: 0;
+  background: var(--color-sheet);
+  border-radius: 32px;
+  padding: 28px clamp(18px, 3vw, 36px) 32px;
+  box-shadow: 0 18px 40px -18px rgb(214 31 105 / 0.3);
+}
+
+html {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scrollbar-color: var(--color-ink-3) var(--color-ground);
+}
+
+body {
+  caret-color: var(--color-ovarian);
+}
+
+::selection {
+  background: var(--color-ovarian);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+/* Expanded grotesk for display lines: the Geigy studio voice */
+.display {
+  font-family: var(--font-display);
+  font-stretch: 118%;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.92;
+}
+[data-view="patient"] .display {
+  font-weight: 400;
+  font-stretch: normal;
+  letter-spacing: -0.01em;
+  line-height: 0.98;
+}
+[data-view="patient"] .caps {
+  font-stretch: normal;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+@keyframes twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(0.82) rotate(14deg); }
+}
+.twinkle {
+  transform-origin: center;
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+.caps {
+  font-stretch: 112%;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.narrow {
+  font-stretch: 88%;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.grow {
+  transform-origin: left center;
+  animation: grow 900ms var(--ease-out-expo) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 500ms var(--ease-out-expo) both;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.stream-caret::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--color-ovarian);
+  animation: caret 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grow,
+  .rise {
+    animation: none;
+  }
+  .stream-caret::after,
+  .twinkle {
+    animation: none;
+  }
+}
+
+@media print {
+  html {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-break {
+    break-before: page;
+  }
+  section,
+  figure {
+    break-inside: avoid;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

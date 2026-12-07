@@ -1,0 +1,26 @@
+[project]
+name = "pcos-ai"
+version = "0.1.0"
+description = "PCOS-AI: risk screening, root-cause analysis and cited reports (web backend)"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "scikit-learn>=1.6,<1.8",
+  "openpyxl>=3.1",
+  "shap>=0.46",
+  "joblib>=1.4",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "anthropic>=0.70",
+  "claude-agent-sdk>=0.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
