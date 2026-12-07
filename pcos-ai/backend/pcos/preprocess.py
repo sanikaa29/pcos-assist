@@ -1,6 +1,7 @@
 """Leakage-safe preprocessing and the final model family (ExtraTrees, library defaults, as selected in the notebook)."""
 from __future__ import annotations
 
+import os
 import numpy as np
 from sklearn.base import BaseEstimator
 from sklearn.compose import ColumnTransformer
@@ -60,8 +61,11 @@ def build_preprocessor(feats):
     return ColumnTransformer(tr, remainder="drop", sparse_threshold=0, verbose_feature_names_out=False)
 
 
+N_TREES = int(os.getenv("PCOS_N_TREES", "500"))  # lower on small hosts, e.g. Render free tier uses 150
+
+
 def make_pipe(feats, n_jobs=-1):
     """Tuned ExtraTrees did not beat its defaults in the notebook (0.9511 vs 0.9519), so defaults are used."""
-    model = ExtraTreesClassifier(n_estimators=500, max_features="sqrt", min_samples_leaf=1, class_weight="balanced",
+    model = ExtraTreesClassifier(n_estimators=N_TREES, max_features="sqrt", min_samples_leaf=1, class_weight="balanced",
                                  n_jobs=n_jobs, random_state=SEED)
     return Pipeline([("pre", build_preprocessor(feats)), ("model", model)])
