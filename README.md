@@ -20,7 +20,7 @@ A web app that turns whatever findings are available into:
 ## ML architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["Patient intake<br/>clinical, labs, ultrasound"] --> B{"Tier router<br/>picks model by tests entered"}
     B --> C["4 tier models<br/>ExtraTrees + sigmoid calibration"]
     C --> D["Calibrated risk<br/>vs recall-90 threshold"]
