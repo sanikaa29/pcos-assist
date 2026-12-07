@@ -29,7 +29,7 @@ from sklearn.preprocessing import normalize as l2norm
 
 from .features import CLINICAL, DOM_LIST, FEATURES, LAB, TIERS, USG, clean, engineer, feature_domain, load_raw, pretty
 from .knowledge import HybridRetriever, eval_retrieval, kb_docs
-from .preprocess import SEED, build_preprocessor, make_pipe
+from .preprocess import N_TREES, SEED, build_preprocessor, make_pipe
 
 CV_FOLDS = 5
 N_BOOT = 1000
@@ -192,7 +192,7 @@ def main(data_path: str, out_dir: str):
         feature_counts=dict(clinical=len(CLINICAL), lab=len(LAB), ultrasound=len(USG), total=len(FEATURES)),
         cleaning_log=clean_log, tiers=summaries, full_ci=dict(low=lo, high=hi),
         subgroups=subgroup_table(Xte, yte, p_full, full_thr), retrieval=retrieval_eval, kb_passages=len(docs),
-        amh_high=amh_high, model="ExtraTrees (500 trees, library defaults) + sigmoid calibration",
+        amh_high=amh_high, model=f"ExtraTrees ({N_TREES} trees, library defaults) + sigmoid calibration",
         threshold_policy="Recall ≥ 0.90 on training out-of-fold scores, best precision",
     )
     (out / "model_card.json").write_text(json.dumps(card, indent=2, default=float))
