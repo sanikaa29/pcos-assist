@@ -18,8 +18,9 @@ from pcos.features import INTAKE_FIELDS
 from pcos.report import AUDIENCES, backend_name, stream_report
 
 app = FastAPI(title="PCOS-AI")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"], allow_methods=["*"],
-                   allow_headers=["*"])
+import os
+ORIGINS = ["http://localhost:3000", "http://127.0.0.1:3000"] + [o.strip().rstrip("/") for o in os.getenv("FRONTEND_URL", "").split(",") if o.strip()]
+app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["*"], allow_headers=["*"])
 ENGINE = Engine()
 MAX_CACHED = 200
 ASSESSMENTS: OrderedDict[str, dict] = OrderedDict()  # in-memory only; nothing is written to disk
