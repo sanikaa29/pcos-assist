@@ -19,6 +19,23 @@ A web app that turns whatever findings are available into:
 
 ## ML architecture
 
+```mermaid
+flowchart LR
+    A["Patient intake<br/>clinical, labs, ultrasound"] --> B{"Tier router<br/>picks model by tests entered"}
+    B --> C["4 tier models<br/>ExtraTrees + sigmoid calibration"]
+    C --> D["Calibrated risk<br/>vs recall-90 threshold"]
+    C --> E["SHAP<br/>driver domains"]
+    A --> F["Rules<br/>Rotterdam proxy, flags"]
+    A --> G["Cosine search<br/>similar past patients"]
+    D & E & F --> H["Query builder"]
+    H --> I["Hybrid retrieval<br/>dense + sparse, RRF"]
+    K[("Knowledge base<br/>35 curated passages")] --> I
+    I --> J["Report writer<br/>template or Claude"]
+    J --> L{"3+ valid citations?"}
+    L -- yes --> M["Cited report<br/>clinician or patient"]
+    L -- no --> N["Fall back to template"] --> M
+```
+
 | Stage | What it does |
 |---|---|
 | Data | Kaggle PCOS dataset (541 women, Kerala, India), cleaned to 48 engineered features |
@@ -39,18 +56,30 @@ Held-out results (500 trees): full model AUC 0.940, recall 0.861, precision 0.81
 
 ## Stack & deployment
 
-- **Frontend:** Next.js on Vercel (`pcos-ai/frontend`)
-- **Backend:** FastAPI + scikit-learn + SHAP on Render (`pcos-ai/backend`)
+- **Frontend:** Next.js on Vercel
+- **Backend:** FastAPI + scikit-learn + SHAP on Render
 - Every push to `main` redeploys both
 
 ## Run locally
 
 ```bash
-cd pcos-ai/backend && uv sync && uv run python -m pcos.train && uv run uvicorn app:app --port 8000
-cd pcos-ai/frontend && npm install && npm run dev   # http://localhost:3000
+# terminal 1: API on :8000
+cd backend && uv sync && uv run python -m pcos.train && uv run uvicorn app:app --port 8000
+
+# terminal 2: web app on http://localhost:3000
+cd frontend && npm install && npm run dev
 ```
 
-`PCOS_N_TREES` sets trees per forest (default 500). The original analysis is in `PCOS_AI_RCA_RAG.ipynb`.
+`PCOS_N_TREES` sets trees per forest (default 500). Tests: `cd backend && uv run pytest`.
+
+## Repository structure
+
+```
+backend/     FastAPI API, model training and inference (pcos/)
+frontend/    Next.js web app
+data/raw/    Kaggle PCOS dataset
+notebooks/   Original analysis notebook (PCOS_AI_RCA_RAG.ipynb)
+```
 
 ## Limitations
 

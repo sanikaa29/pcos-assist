@@ -22,12 +22,3 @@ frontend/next-env.d.ts
 
 # OS
 .DS_Store
-
-# Kept local, not shared
-PCOS_AI_RCA_RAG.ipynb
-PCOS_AI_Midcheckpoint_Exact.pdf
-DESIGN.md
-PRODUCT.md
-WORKFLOW_PROPOSAL.md
-.impeccable/
-reference/
